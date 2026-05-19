@@ -1,0 +1,26 @@
+# Overrides for development
+# Run with: docker compose -f docker-compose.yml -f docker-compose.dev.yml up
+services:
+  backend:
+    build:
+      target: development
+    volumes:
+      - ./backend/src:/app/src
+    environment:
+      NODE_ENV: development
+    command: npm run dev
+
+  frontend:
+    volumes:
+      - ./frontend/src:/app/src
+    command: npm run dev
+    ports:
+      - "5173:5173"
+
+  postgres:
+    ports:
+      - "5432:5432"
+
+  redis:
+    ports:
+      - "6379:6379"
